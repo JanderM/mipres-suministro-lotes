@@ -1,0 +1,16 @@
+{
+  "name": "mipres-suministro-lotes",
+  "version": "1.0.0",
+  "description": "Herramienta para reportar Suministros de MIPRES No PBS por lotes (Web Service WSSuministroAPI del Ministerio de Salud)",
+  "main": "servidor.js",
+  "scripts": {
+    "start": "node servidor.js"
+  },
+  "author": "Jander de Jesus Mesa Ojeda - SENA ADSO Ficha 3336146",
+  "license": "MIT",
+  "dependencies": {
+    "adm-zip": "0.5.16",
+    "mysql2": "^3.24.4",
+    "xlsx": "0.18.5"
+  }
+}

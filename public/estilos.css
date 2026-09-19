@@ -1,0 +1,153 @@
+* { box-sizing: border-box; }
+
+:root {
+  --azul: #0b6bcb;
+  --azul-osc: #094e94;
+  --verde: #1f8a4c;
+  --rojo: #c0392b;
+  --ambar: #b7791f;
+  --gris: #5b6672;
+  --borde: #d7dde3;
+  --fondo: #f4f6f8;
+  --panel: #ffffff;
+  --texto: #1f2933;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+header {
+  background: linear-gradient(135deg, var(--azul), var(--azul-osc));
+  color: #fff;
+  padding: 22px 24px;
+}
+header h1 { margin: 0; font-size: 1.35rem; }
+header h1 span { color: #ffd966; }
+header .sub { margin: 4px 0 0; opacity: .9; font-size: .9rem; }
+header code { background: rgba(255,255,255,.15); padding: 1px 5px; border-radius: 4px; }
+
+main {
+  max-width: 960px;
+  margin: 22px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tarjeta {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.tarjeta h2 { margin: 0 0 14px; font-size: 1.05rem; color: var(--azul-osc); }
+
+label { display: block; margin-bottom: 12px; font-weight: 600; font-size: .9rem; }
+label small { font-weight: 400; color: var(--gris); }
+label input, label select {
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 400;
+}
+label small:last-child { display: block; margin-top: 4px; }
+
+.fila-2 { display: flex; gap: 14px; }
+.fila-2 label { flex: 1; }
+
+.con-boton { display: flex; gap: 6px; }
+.con-boton input { flex: 1; }
+button.mini {
+  border: 1px solid var(--borde);
+  background: #eef2f6;
+  border-radius: 7px;
+  padding: 0 12px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.check { font-weight: 400; display: flex; align-items: center; gap: 8px; }
+.check input { width: auto; margin: 0; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+button.primario, button.secundario {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+button.primario { background: var(--azul); color: #fff; }
+button.primario:hover { background: var(--azul-osc); }
+button.secundario { background: #eef2f6; border-color: var(--borde); color: var(--texto); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.tenue, .tenue * { color: var(--gris); font-size: .86rem; }
+.oculto { display: none !important; }
+
+.barra {
+  height: 12px;
+  background: #e4e9ee;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 14px 0 6px;
+}
+#barraProg { height: 100%; width: 0; background: var(--azul); transition: width .2s; }
+
+.aviso {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fdecea;
+  color: var(--rojo);
+  border: 1px solid #f5c6c0;
+  font-size: .9rem;
+}
+
+.resumen { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.pastilla {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 700;
+  background: #eef2f6;
+}
+.pastilla.ok { background: #e3f4ea; color: var(--verde); }
+.pastilla.err { background: #fdecea; color: var(--rojo); }
+.pastilla.warn { background: #fdf3e2; color: var(--ambar); }
+
+.tabla-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+th, td { border: 1px solid var(--borde); padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #eef2f6; position: sticky; top: 0; }
+#tablaRes td:nth-child(7) { max-width: 380px; }
+
+tr.ok td:nth-child(4) { color: var(--verde); font-weight: 700; }
+tr.err td:nth-child(4) { color: var(--rojo); font-weight: 700; }
+tr.val td:nth-child(4) { color: var(--azul); font-weight: 700; }
+
+table.doc { margin: 10px 0; }
+table.doc th { position: static; }
+
+details { margin-top: 8px; }
+summary { cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--azul-osc); }
+
+footer {
+  max-width: 960px;
+  margin: 10px auto 40px;
+  padding: 0 16px;
+  color: var(--gris);
+  font-size: .8rem;
+}
+
+a { color: var(--azul); }

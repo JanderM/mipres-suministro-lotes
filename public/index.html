@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIPRES · Reporte de Suministro por lotes</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header>
+    <h1>MIPRES No PBS · Reporte de <span>Suministro</span> por lotes</h1>
+    <p class="sub">Web Service <code>WSSuministroAPI</code> — Ministerio de Salud y Protección Social</p>
+  </header>
+
+  <main>
+    <section class="tarjeta">
+      <h2>1. Datos de conexión</h2>
+
+      <label>URL base del servicio
+        <input list="bases" id="base" placeholder="https://..." autocomplete="off" />
+        <datalist id="bases"></datalist>
+        <small>Si no estás seguro, confírmala con la mesa de ayuda de MIPRES. La primera opción es la de la documentación/Swagger.</small>
+      </label>
+
+      <div class="fila-2">
+        <label>NIT de la entidad <small>(sin dígito de verificación)</small>
+          <input id="nit" inputmode="numeric" placeholder="900123456" autocomplete="off" />
+        </label>
+        <label>Pausa entre envíos (ms)
+          <input id="pausa" type="number" value="300" min="0" step="50" />
+        </label>
+      </div>
+
+      <label>Token de inscripción <small>(el de <em>miseguridadsocial</em>)</small>
+        <span class="con-boton">
+          <input id="token" type="password" placeholder="Se usa para generar el token de 24 h" autocomplete="off" />
+          <button type="button" id="verToken" class="mini">ver</button>
+        </span>
+      </label>
+    </section>
+
+    <section class="tarjeta">
+      <h2>2. Archivo con los registros</h2>
+      <p>
+        Formatos: <strong>.xlsx · .csv · .txt</strong> (o cualquiera de ellos dentro de un <strong>.zip</strong>).
+        Plantillas: <a href="plantilla.csv" download>plantilla.csv</a> ·
+        <a href="plantilla.txt" download>plantilla.txt</a>
+      </p>
+      <input id="archivos" type="file" multiple
+             accept=".xlsx,.xls,.csv,.txt,.zip" />
+      <p id="listaArchivos" class="tenue"></p>
+
+      <details>
+        <summary>¿Qué columnas debe tener el archivo?</summary>
+        <table class="doc">
+          <thead><tr><th>Columna</th><th>Obligatoria</th><th>Regla</th></tr></thead>
+          <tbody>
+            <tr><td>NoPrescripcionAsociada</td><td>Sí</td><td>Número de prescripción, hasta 20 caracteres</td></tr>
+            <tr><td>ConTecAsociada</td><td>Sí</td><td>Consecutivo de la tecnología (entero)</td></tr>
+            <tr><td>CantTotEntregada</td><td>Sí</td><td>Cantidad, numérica (ej: 30 o 999999,999), hasta 20</td></tr>
+            <tr><td>ValorEntregado</td><td>Sí</td><td>Valor, sólo números</td></tr>
+            <tr><td>NoLote</td><td>No</td><td>Número de lote, hasta 20 caracteres</td></tr>
+            <tr><td>EntregaCompleta</td><td>Sí</td><td>0 = No, 1 = Sí</td></tr>
+            <tr><td>UltEntrega</td><td>Sí</td><td>0 = No, 1 = Sí</td></tr>
+            <tr><td>CausaNoEntrega</td><td>Sí</td><td>Entero 0–99 (0 si hubo entrega completa)</td></tr>
+            <tr><td>ID</td><td>No</td><td>0 para registro nuevo (valor por defecto)</td></tr>
+          </tbody>
+        </table>
+        <small>Los títulos no distinguen mayúsculas ni tildes y aceptan variantes (p. ej. «prescripcion», «lote», «causa»).</small>
+      </details>
+    </section>
+
+    <section class="tarjeta">
+      <h2>3. Ejecutar</h2>
+      <label class="check">
+        <input type="checkbox" id="modoPrueba" />
+        Modo prueba — sólo revisa el archivo, no envía nada
+      </label>
+      <div class="acciones">
+        <button id="btnValidar" class="secundario">Validar archivo</button>
+        <button id="btnEnviar" class="primario">Procesar y enviar</button>
+        <button id="btnDescargar" class="secundario" disabled>Descargar reporte CSV</button>
+      </div>
+
+      <div id="barraZona" class="oculto">
+        <div class="barra"><div id="barraProg"></div></div>
+        <p id="contador" class="tenue"></p>
+      </div>
+
+      <p id="aviso" class="aviso oculto"></p>
+    </section>
+
+    <section class="tarjeta" id="zonaResultados" style="display:none">
+      <h2>Resultados</h2>
+      <div class="resumen" id="resumen"></div>
+      <div class="tabla-scroll">
+        <table id="tablaRes">
+          <thead>
+            <tr>
+              <th>Fila</th><th>Prescripción</th><th>ConTec</th>
+              <th>Estado</th><th>HTTP</th><th>IdSuministro</th><th>Mensaje</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Herramienta local — nada se envía a terceros salvo el propio Web Service del Ministerio.
+    Tus credenciales sólo viajan de esta página a tu servidor local y de ahí al servicio oficial.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
