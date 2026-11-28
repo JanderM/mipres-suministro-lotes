@@ -6,12 +6,15 @@
   "scripts": {
     "start": "node servidor.js",
     "web": "node web/servidor-web.js",
-    "prueba-web": "node web/prueba-web.js"
+    "prueba-web": "node web/prueba-web.js",
+    "api": "node api/servidor-api.js",
+    "prueba-api": "node api/prueba-api.js"
   },
   "author": "Jander de Jesus Mesa Ojeda - SENA ADSO Ficha 3336146",
   "license": "MIT",
   "dependencies": {
     "adm-zip": "0.5.16",
+    "express": "^4.22.3",
     "mysql2": "^3.24.4",
     "xlsx": "0.18.5"
   }
