@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consola de lotes - MIPRES Suministro</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <h1>MIPRES &middot; Suministro por lotes</h1>
+  <p>Consola del m&oacute;dulo de lotes (API REST con Express) <span id="modo" class="etiqueta"></span></p>
+</header>
+
+<main>
+  <div id="mensajes" role="status" aria-live="polite"></div>
+
+  <section aria-labelledby="titulo-formulario">
+    <h2 id="titulo-formulario">Registrar lote</h2>
+    <!-- novalidate: las validaciones las hace el servidor (API); aqui se muestran sus mensajes -->
+    <form id="formulario" novalidate>
+      <div class="rejilla">
+        <div>
+          <label for="idOperador">ID del operador</label>
+          <input id="idOperador" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="ancho">
+          <label for="nombreArchivo">Nombre del archivo</label>
+          <input id="nombreArchivo" autocomplete="off" placeholder="suministros_noviembre.xlsx">
+        </div>
+        <div>
+          <label for="formato">Formato</label>
+          <input id="formato" list="formatos" autocomplete="off" placeholder="XLSX, CSV, TXT o ZIP">
+          <datalist id="formatos"><option value="XLSX"><option value="CSV"><option value="TXT"><option value="ZIP"></datalist>
+        </div>
+        <div>
+          <label for="totalFilas">Total de filas</label>
+          <input id="totalFilas" inputmode="numeric" autocomplete="off">
+        </div>
+        <div>
+          <label for="exitosos">Exitosos</label>
+          <input id="exitosos" inputmode="numeric" autocomplete="off" value="0">
+        </div>
+        <div>
+          <label for="fallidos">Fallidos</label>
+          <input id="fallidos" inputmode="numeric" autocomplete="off" value="0">
+        </div>
+        <div>
+          <label for="conError">Con error</label>
+          <input id="conError" inputmode="numeric" autocomplete="off" value="0">
+        </div>
+        <div class="casilla">
+          <label><input type="checkbox" id="modoPrueba" checked> Modo de prueba</label>
+        </div>
+      </div>
+      <p>
+        <button type="submit" id="btnGuardar">Guardar lote</button>
+        <button type="button" id="btnCancelar" class="secundario" hidden>Cancelar edici&oacute;n</button>
+      </p>
+    </form>
+  </section>
+
+  <section aria-labelledby="titulo-lista">
+    <h2 id="titulo-lista">Historial de lotes</h2>
+    <div class="filtros">
+      <div>
+        <label for="filtroFormato">Formato</label>
+        <select id="filtroFormato">
+          <option value="">Todos</option><option>XLSX</option><option>CSV</option><option>TXT</option><option>ZIP</option>
+        </select>
+      </div>
+      <div>
+        <label for="filtroOperador">ID del operador</label>
+        <input id="filtroOperador" inputmode="numeric" autocomplete="off">
+      </div>
+      <button type="button" id="btnConsultar">Consultar</button>
+      <button type="button" id="btnLimpiar" class="secundario">Limpiar</button>
+    </div>
+    <p id="resumen"></p>
+    <div class="tabla-contenedor">
+      <table id="tabla">
+        <thead>
+          <tr><th>ID</th><th>Operador</th><th>Archivo</th><th>Formato</th><th>Prueba</th><th>Total</th><th>Exitosos</th><th>Fallidos</th><th>Con error</th><th>Acciones</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="detalle" aria-labelledby="titulo-detalle" hidden>
+    <h2 id="titulo-detalle">Detalle del lote</h2>
+    <dl id="datosDetalle"></dl>
+    <button type="button" id="btnCerrarDetalle" class="secundario">Cerrar</button>
+  </section>
+</main>
+
+<footer>Evidencia GA7-220501096-AA3-EV02 &middot; Jander de Jes&uacute;s Mesa Ojeda &middot; SENA ADSO</footer>
+<script src="consola.js"></script>
+</body>
+</html>

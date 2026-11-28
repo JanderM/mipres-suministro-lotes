@@ -16,6 +16,7 @@
    asi las pruebas pueden usar repositorios en memoria.
    ========================================================================= */
 'use strict';
+const path = require('path');
 const express = require('express');
 const { LoteServicio, ErrorNegocio } = require('./LoteServicio');
 const { crearRouterLotes } = require('./LoteControlador');
@@ -27,6 +28,9 @@ function crearApp(loteRepositorio, operadorRepositorio) {
 
   const loteServicio = new LoteServicio(loteRepositorio, operadorRepositorio);
   app.use('/api/lotes', crearRouterLotes(loteServicio));
+
+  // Pagina de la consola web (api/public): sirve index.html, estilos y script.
+  app.use(express.static(path.join(__dirname, 'public')));
 
   // Ruta no encontrada
   app.use((req, res) => {

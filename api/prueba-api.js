@@ -14,40 +14,7 @@
 const http = require('http');
 const { crearApp } = require('./app');
 
-/* ---------- Repositorios de prueba (misma interfaz que los reales) ---------- */
-class OperadorEnMemoria {
-  constructor() { this.filas = [{ id_operador: 1, usuario: 'jmesa01', activo: 1 }, { id_operador: 2, usuario: 'inactivo', activo: 0 }]; }
-  async consultarPorId(id) { return this.filas.find((f) => f.id_operador === id) || null; }
-}
-
-class LoteEnMemoria {
-  constructor() { this.filas = []; this.siguienteId = 1; }
-  async crear(l) {
-    const fila = {
-      id_lote: this.siguienteId++, id_operador: l.idOperador, nombre_archivo: l.nombreArchivo, formato: l.formato,
-      modo_prueba: l.modoPrueba ? 1 : 0, fecha_ejecucion: '2026-11-27 10:00:00',
-      total_filas: l.totalFilas, exitosos: l.exitosos, fallidos: l.fallidos, con_error: l.conError,
-    };
-    this.filas.push(fila);
-    return fila.id_lote;
-  }
-  async consultarTodos({ idOperador = null, formato = null } = {}) {
-    return this.filas.filter((f) => (idOperador === null || f.id_operador === idOperador) && (formato === null || f.formato === formato));
-  }
-  async consultarPorId(id) { return this.filas.find((f) => f.id_lote === id) || null; }
-  async actualizar(id, c) {
-    const f = this.filas.find((x) => x.id_lote === id);
-    if (!f) return false;
-    Object.assign(f, { nombre_archivo: c.nombreArchivo, formato: c.formato, modo_prueba: c.modoPrueba ? 1 : 0,
-      total_filas: c.totalFilas, exitosos: c.exitosos, fallidos: c.fallidos, con_error: c.conError });
-    return true;
-  }
-  async eliminar(id) {
-    const antes = this.filas.length;
-    this.filas = this.filas.filter((f) => f.id_lote !== id);
-    return this.filas.length < antes;
-  }
-}
+const { OperadorEnMemoria, LoteEnMemoria } = require('./repositorios-memoria');
 
 /* ---------- Cliente HTTP minimo ---------- */
 function pedir(puerto, metodo, ruta, cuerpo, crudo = false) {

@@ -81,3 +81,18 @@ Resultado actual: **34 PASS, 0 FAIL**.
 > Nota: en este equipo no hay servidor MySQL instalado. `LoteRepositorio.js` (SQL real con
 > `mysql2`) está codificado pero **no se ha ejecutado contra una base de datos viva**; las pruebas
 > verifican el controlador, el servicio, las validaciones y el manejo de errores.
+
+---
+
+## Consola web y modo demostración (evidencia GA7-220501096-AA3-EV02)
+
+Para probar el módulo con una interfaz se agregó una **consola web** (`api/public/`: `index.html`,
+`estilos.css`, `consola.js`) que consume la API con `fetch` (GET, POST, PUT y DELETE). Muestra los
+mensajes de validación que devuelve el servidor y usa `textContent` (no `innerHTML`) contra XSS.
+`api/app.js` la sirve con `express.static`.
+
+- `npm run demo` → `api/servidor-demo.js`: la misma aplicación con repositorios **en memoria**
+  (`api/repositorios-memoria.js`) y tres lotes de ejemplo. Abrir <http://localhost:8083>.
+  No necesita MySQL; al cerrarlo se pierden los datos.
+- `npm run api` → con MySQL real (<http://localhost:8082>, que también sirve la consola).
+- `npm run prueba-api` → 34 pruebas automáticas (usan los mismos repositorios en memoria).
