@@ -15,7 +15,6 @@ const http = require('http');
 const path = require('path');
 const { MotorJsp } = require('./MotorJsp');
 const { OperadorServlet } = require('./OperadorServlet');
-const OperadorRepositorio = require('../bd/OperadorRepositorio');
 
 const PUERTO = Number(process.env.MIPRES_WEB_PUERTO || 8081);
 
@@ -39,6 +38,8 @@ function crearServidor(repositorio) {
 module.exports = { crearServidor, PUERTO };
 
 if (require.main === module) {
+  // Se carga aqui para que las pruebas no necesiten el controlador de MySQL.
+  const OperadorRepositorio = require('../bd/OperadorRepositorio');
   crearServidor(new OperadorRepositorio()).listen(PUERTO, '127.0.0.1', () => {
     console.log(`Modulo web de operadores en http://localhost:${PUERTO}/operadores`);
   });
