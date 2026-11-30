@@ -1,0 +1,9 @@
+/* estilos.css - Ajustes sobre Bootstrap (identidad visual del proyecto)
+   Evidencia GA7-220501096-AA4-EV03 */
+:root { --bs-success: #39a900; --bs-success-rgb: 57, 169, 0; }
+body { background: #f4f7fb; }
+.encabezado { background: #00304d; }
+.btn-success { --bs-btn-bg: #39a900; --bs-btn-border-color: #39a900; --bs-btn-hover-bg: #2e8a00; --bs-btn-hover-border-color: #2e8a00; --bs-btn-active-bg: #2e8a00; --bs-btn-disabled-bg: #39a900; --bs-btn-disabled-border-color: #39a900; }
+dt { font-weight: 700; }
+/* Foco visible para navegar con teclado */
+:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
