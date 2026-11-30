@@ -17,6 +17,7 @@
 const FORMATOS_VALIDOS = ['XLSX', 'CSV', 'TXT', 'ZIP'];
 const LONGITUD_MAXIMA_NOMBRE = 255;
 const MAXIMO_FILAS = 1000000;
+const MAXIMO_ID = 2147483647; // valor maximo de una columna INT de MySQL
 
 // Error propio del negocio: el controlador lo convierte en un codigo HTTP.
 class ErrorNegocio extends Error {
@@ -35,6 +36,15 @@ function aEnteroNoNegativo(valor) {
   if (typeof valor === 'string' && !/^\d+$/.test(valor.trim())) return null;
   const numero = Number(valor);
   return Number.isInteger(numero) && numero >= 0 && numero <= MAXIMO_FILAS ? numero : null;
+}
+
+// Los identificadores (id de lote y de operador) son enteros positivos de hasta
+// 2.147.483.647 (INT de MySQL); no se les aplica el limite de filas de un archivo.
+function aIdValido(valor) {
+  if (typeof valor !== 'number' && typeof valor !== 'string') return null;
+  if (typeof valor === 'string' && !/^\d+$/.test(valor.trim())) return null;
+  const numero = Number(valor);
+  return Number.isInteger(numero) && numero > 0 && numero <= MAXIMO_ID ? numero : null;
 }
 
 class LoteServicio {
@@ -81,8 +91,8 @@ class LoteServicio {
 
     let idOperador = null;
     if (exigirOperador) {
-      idOperador = aEnteroNoNegativo(datos.idOperador);
-      if (idOperador === null || idOperador === 0) errores.push('idOperador debe ser un entero positivo.');
+      idOperador = aIdValido(datos.idOperador);
+      if (idOperador === null) errores.push('idOperador debe ser un entero positivo.');
     }
 
     if (errores.length > 0) throw new ErrorNegocio('Datos invalidos', 400, errores);
@@ -101,8 +111,8 @@ class LoteServicio {
 
   /* Valida que el id de la URL sea un entero positivo. */
   validarId(valor) {
-    const id = aEnteroNoNegativo(valor);
-    if (id === null || id === 0) throw new ErrorNegocio('El id debe ser un entero positivo', 400);
+    const id = aIdValido(valor);
+    if (id === null) throw new ErrorNegocio('El id debe ser un entero positivo', 400);
     return id;
   }
 

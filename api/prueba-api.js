@@ -101,6 +101,10 @@ async function main() {
   verificar('GET /api/lotes/1 -> 200', r.estado === 200 && r.json.nombre_archivo === 'suministros_noviembre.xlsx');
   r = await pedir(puerto, 'GET', '/api/lotes/99');
   verificar('GET id inexistente -> 404', r.estado === 404);
+  r = await pedir(puerto, 'GET', '/api/lotes/99999999');
+  verificar('GET con un id grande (99.999.999) que no existe -> 404, no 400', r.estado === 404);
+  r = await pedir(puerto, 'GET', '/api/lotes/9999999999');
+  verificar('GET con un id mayor que el INT de MySQL -> 400', r.estado === 400);
   r = await pedir(puerto, 'GET', '/api/lotes/abc');
   verificar('GET id no numerico -> 400', r.estado === 400);
   r = await pedir(puerto, 'GET', '/api/lotes/-1');

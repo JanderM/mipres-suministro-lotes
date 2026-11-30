@@ -78,9 +78,13 @@ Ejemplo de cuerpo para `POST` / `PUT` (JSON):
 HTTP reales con repositorios **en memoria** de la misma interfaz que los reales.
 Resultado actual: **34 PASS, 0 FAIL**.
 
-> Nota: en este equipo no hay servidor MySQL instalado. `LoteRepositorio.js` (SQL real con
-> `mysql2`) está codificado pero **no se ha ejecutado contra una base de datos viva**; las pruebas
-> verifican el controlador, el servicio, las validaciones y el manejo de errores.
+> Nota: `npm run prueba-api` usa repositorios en memoria. Para probar el SQL real existe
+> `npm run prueba-mysql` (`api/prueba-mysql.js`): ejecuta la API con `LoteRepositorio` y
+> `OperadorRepositorio` contra un servidor MySQL (se probó con MySQL 8.4.9) y verifica también las
+> restricciones de la base de datos (CHECK, llaves foráneas, `ON DELETE RESTRICT` y `ON DELETE CASCADE`).
+> Resultado: **20 PASS, 0 FAIL**. Se recomienda usar una base separada:
+> `MIPRES_BD_NOMBRE=mipres_lotes_prueba npm run prueba-mysql` (en Windows PowerShell:
+> `$env:MIPRES_BD_NOMBRE='mipres_lotes_prueba'; npm run prueba-mysql`).
 
 ---
 
