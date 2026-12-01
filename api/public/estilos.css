@@ -5,6 +5,7 @@ body { margin: 0; font-family: Arial, sans-serif; background: var(--fondo); colo
 header { background: var(--azul); color: #fff; padding: 14px 24px; }
 header h1 { margin: 0; font-size: 20px; }
 header p { margin: 4px 0 0; font-size: 13px; opacity: .9; }
+.etiqueta:empty { display: none; } /* sin texto (modo real): no se dibuja la etiqueta */
 .etiqueta { background: #f5a623; color: #1d2740; border-radius: 10px; padding: 1px 9px; font-size: 12px; margin-left: 6px; }
 main { max-width: 1040px; margin: 18px auto; padding: 0 16px; }
 section { background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 14px 20px; margin-bottom: 16px; }
