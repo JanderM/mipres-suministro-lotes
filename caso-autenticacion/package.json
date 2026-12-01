@@ -1,0 +1,19 @@
+{
+  "name": "caso-autenticacion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servicio web de registro e inicio de sesion (evidencia GA7-220501096-AA5-EV01)",
+  "main": "src/servidor.js",
+  "author": "Jander de Jesus Mesa Ojeda - SENA ADSO Ficha 3336146",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node src/servidor.js",
+    "demo": "node src/servidor.js --memoria",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "mysql2": "^3.24.4"
+  }
+}
